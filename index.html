@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bloody Nora: a $35 puck that calls an AI and draws for you</title>
-<meta name="description" content="I called Nora from a $35 puck and asked her for a picture. Like Meta's $299 Muse Charm, with no camera and no subscription. Make your own at niblings.ai.">
+<title>Bloody Nora: a $29 puck that calls an AI and draws for you</title>
+<meta name="description" content="I called Nora from a $29 puck and asked her for a picture. Like Meta's $299 Muse Charm, with no camera and no subscription. Make your own at niblings.ai.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://bloodynora.ai/">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Bloody Nora">
 <meta property="og:url" content="https://bloodynora.ai/">
 <meta property="og:title" content="Bloody Nora.">
-<meta property="og:description" content="What you say when a $35 puck draws you a space station. Like Meta's $299 Muse Charm, with no camera and no subscription. Make your own.">
+<meta property="og:description" content="What you say when a $29 puck paints you a picture when you ask it. Like Meta's $299 Muse Charm, with no camera and no subscription. Make your own.">
 <meta property="og:image" content="https://bloodynora.ai/img/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <meta property="og:video:height" content="1280">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bloody Nora.">
-<meta name="twitter:description" content="What you say when a $35 puck draws you a space station.">
+<meta name="twitter:description" content="What you say when a $29 puck paints you a picture when you ask it.">
 <meta name="twitter:image" content="https://bloodynora.ai/img/card.jpg">
 <link rel="preload" href="fonts/LexendDeca.ttf" as="font" type="font/ttf" crossorigin>
 <style>
@@ -91,7 +91,7 @@ h1 { font-size: clamp(60px, 9.4vw, 132px); font-weight: 650; letter-spacing: -0.
 .pitch .row { margin-top: 10px; }
 
 /* The film: a phone-shaped frame round the vertical video */
-.frame { position: relative; height: min(80svh, 760px); aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden; background: #050505;
+.frame { position: relative; height: min(64svh, 600px); aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden; background: #050505;
   border: 1px solid #2a2d33; box-shadow: 0 0 0 6px #0b0c0e, 0 40px 90px -30px rgba(255, 90, 30, 0.45); }
 .frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sound { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px;
@@ -100,7 +100,6 @@ h1 { font-size: clamp(60px, 9.4vw, 132px); font-weight: 650; letter-spacing: -0.
 .sound:hover { background: rgba(0, 0, 0, 0.8); }
 .sound svg { width: 18px; height: 18px; flex: none; }
 .sound[hidden] { display: none; }
-.film figcaption { margin-top: 16px; max-width: calc(min(80svh, 760px) * 9 / 16); font: 400 13px/1.55 var(--mono); color: var(--faint); }
 
 /* Four facts */
 .facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
@@ -160,8 +159,7 @@ footer a { color: var(--dim); }
   .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "film" "pitch"; padding-top: 32px; padding-bottom: 56px; }
   .title { padding-bottom: 28px; gap: 14px; }
   .film { justify-self: center; margin-bottom: 36px; width: 100%; display: flex; flex-direction: column; align-items: center; }
-  .frame { height: auto; width: min(100%, calc(72svh * 9 / 16), 440px); }
-  .film figcaption { max-width: min(100%, 440px); }
+  .frame { height: auto; width: min(70%, calc(60svh * 9 / 16), 300px); border-radius: 24px; }
   .facts .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fact:nth-child(3) { padding-left: 0; border-left: 0; }
   .fact:nth-child(n + 3) { border-top: 1px solid var(--line); }
@@ -191,7 +189,7 @@ footer a { color: var(--dim); }
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="img/mark.svg" alt="" width="26" height="26"><span>bloodynora.ai</span></a>
-    <a class="btn btn-signal" data-goatcounter-click="bn-make-header" href="https://niblings.ai/setup/">Make your own <span aria-hidden="true">→</span></a>
+    <a class="btn btn-signal" data-goatcounter-click="bn-to-niblings-header" href="https://niblings.ai/">Meet Niblings <span aria-hidden="true">→</span></a>
   </div>
 </header>
 
@@ -199,29 +197,28 @@ footer a { color: var(--dim); }
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="title">
-        <p class="eyebrow mono">A $35 puck · an AI you can call</p>
+        <p class="eyebrow mono">A $29 puck · an AI you can call</p>
         <h1>Bloody Nora.</h1>
-        <p class="kicker">What you say when a $35 puck draws you a space station.</p>
+        <p class="kicker">What you say when a $29 puck paints you a picture when you ask it.</p>
       </div>
 
       <figure class="film">
         <div class="frame">
-          <video id="film" src="nora.mp4" poster="img/poster.jpg" muted loop playsinline preload="auto" width="720" height="1280"
-            aria-label="A round puck held up by the fire, in a call with Norah. Its status changes to Drawing, then a space station over Europa, with Jupiter behind it, fills the screen."></video>
+          <video id="film" src="loop.mp4" poster="img/poster.jpg" muted loop playsinline preload="auto" width="720" height="1280"
+            aria-label="A round puck held up by the fire, in a call with Norah, its screen saying Drawing. Then a space station over Europa, with Jupiter behind it, fills the screen. A short loop: Play with sound plays the whole call."></video>
           <button class="sound" id="sound" type="button" data-goatcounter-click="bn-sound-on" data-goatcounter-title="Play with sound">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
             Play with sound
           </button>
         </div>
-        <figcaption>Real time, one take: the call's clock on the screen keeps pace with the video. Nora drew it in under 20 seconds, mid-call.</figcaption>
       </figure>
 
       <div class="pitch">
         <p class="lede">I called Nora from the puck in my hand and asked her for a picture. This is what she drew.</p>
-        <p>Meta's Muse Charm does a lot of the same for $299. This one costs $35, has no camera and no subscription, and what it learns about you stays on the puck.</p>
+        <p>Meta's Muse Charm does a lot of the same for $299. This one costs $29, has no camera and no subscription, and what it learns about you stays on the puck.</p>
         <p class="its">It's called a Nibling, and you can make your own.</p>
         <div class="row">
-          <a class="btn btn-signal btn-big" data-goatcounter-click="bn-make-hero" href="https://niblings.ai/setup/">Make your own <span aria-hidden="true">→</span></a>
+          <a class="btn btn-signal btn-big" data-goatcounter-click="bn-to-niblings-hero" href="https://niblings.ai/">Meet Niblings <span aria-hidden="true">→</span></a>
           <a class="btn btn-big" data-goatcounter-click="bn-more" href="#more">What else can she do?</a>
         </div>
       </div>
@@ -230,7 +227,7 @@ footer a { color: var(--dim); }
 
   <section class="facts" aria-label="What it is">
     <div class="wrap">
-      <div class="fact"><b class="hot">$35</b><p>Waveshare's round-screen puck, with its battery.</p></div>
+      <div class="fact"><b class="hot">$29</b><p><a data-goatcounter-click="bn-to-pucks" href="https://niblings.ai/pucks/">Waveshare's round-screen puck</a>.</p></div>
       <div class="fact"><b>No camera</b><p>Two mics, a speaker and a touch screen. Nothing on it can see you.</p></div>
       <div class="fact"><b>No subscription</b><p>Nothing to renew, and no Niblings account to sign in to.</p></div>
       <div class="fact"><b>Writes apps</b><p>Ask for a magic eight ball and it writes one, right there on the puck.</p></div>
@@ -272,7 +269,7 @@ footer a { color: var(--dim); }
         <table>
           <thead><tr><th scope="col"><span class="skip">Feature</span></th><th scope="col" class="us">Your Nibling</th><th scope="col">Muse Charm</th></tr></thead>
           <tbody>
-            <tr class="price"><th scope="row">Price</th><td class="us">$35</td><td class="them">$299</td></tr>
+            <tr class="price"><th scope="row">Price</th><td class="us">$29</td><td class="them">$299</td></tr>
             <tr><th scope="row">After that</th><td class="us">No subscription. You pay your model provider for what you use, or nothing with a model at home.</td><td class="them">12 months of 5G included, then a paid plan</td></tr>
             <tr><th scope="row">Cameras</th><td class="us">None</td><td class="them">Front and back</td></tr>
             <tr><th scope="row">The agent</th><td class="us">Runs on your Nibling, on any model you choose</td><td class="them">Muse, Meta's agent</td></tr>
@@ -288,7 +285,7 @@ footer a { color: var(--dim); }
     <div class="wrap">
       <h2>Make your own.</h2>
       <ol class="steps">
-        <li><b>Buy the puck.</b> Waveshare's ESP32-S3 Touch AMOLED 1.75C: about $35, with its battery.</li>
+        <li><b>Buy the puck.</b> Waveshare's ESP32-S3 Touch AMOLED 1.75C, with its battery.</li>
         <li><b>Plug it in.</b> Open Niblings Studio in Chrome and connect the cable. Studio installs everything.</li>
         <li><b>Make it yours.</b> Choose a persona, a face and a model. Then press the big key and say hello.</li>
       </ol>
@@ -318,15 +315,16 @@ footer a { color: var(--dim); }
 </footer>
 
 <script>
-// The film plays muted on a loop, as a feed does. The button starts it again from the top, with sound and controls.
-// With reduced motion asked for, it waits on its first frame until the button is pressed.
+// A few silent seconds loop, as a feed does: Drawing, then the station (loop.mp4, 2 MB). The button plays the whole
+// call from the top (nora.mp4, 11 MB, fetched only then), with sound and controls. With reduced motion asked for,
+// nothing moves until the button is pressed: the poster is the station.
 (() => {
   const film = document.getElementById("film"), sound = document.getElementById("sound");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) film.play().catch(() => {});
   sound.addEventListener("click", () => {
+    film.src = "nora.mp4";
     film.muted = false;
     film.loop = false;
-    film.currentTime = 0;
     film.controls = true;
     film.play().catch(() => {});
     sound.hidden = true;
