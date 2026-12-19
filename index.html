@@ -18,10 +18,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A round puck held up to a fire, its screen showing a space station over Europa with Jupiter behind it.">
-<meta property="og:video" content="https://bloodynora.ai/nora.mp4">
-<meta property="og:video:type" content="video/mp4">
-<meta property="og:video:width" content="720">
-<meta property="og:video:height" content="1280">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bloody Nora.">
 <meta name="twitter:description" content="What you say when a $29 puck paints you a picture when you ask it.">
@@ -41,6 +37,8 @@
   --signal-hi: #ff6a3d;
   --display: "Lexend Deca", "Avenir Next", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --glass: #000; /* an AMOLED's off pixels: Nora's frames are black to the edge, so the screen must be too */
+  --px: calc(100cqw / 466); /* one pixel of the puck's 466 px screen */
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -90,16 +88,66 @@ h1 { font-size: clamp(60px, 9.4vw, 132px); font-weight: 650; letter-spacing: -0.
 .pitch .its { color: var(--ink); font-weight: 500; }
 .pitch .row { margin-top: 10px; }
 
-/* The film: a phone-shaped frame round the vertical video */
-.frame { position: relative; height: min(64svh, 600px); aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden; background: #050505;
-  border: 1px solid #2a2d33; box-shadow: 0 0 0 6px #0b0c0e, 0 40px 90px -30px rgba(255, 90, 30, 0.45); }
-.frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sound { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px;
-  min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  color: #fff; font: 550 15px/1 var(--display); cursor: pointer; white-space: nowrap; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18); }
-.sound:hover { background: rgba(0, 0, 0, 0.8); }
-.sound svg { width: 18px; height: 18px; flex: none; }
-.sound[hidden] { display: none; }
+/* The puck, drawn as on niblings.ai (site/site.css): bead-blasted aluminium, black glass, two keys on its
+   right edge, and Nora swaying on the screen (img/nora-sway.webp, 21 frames). Lit here by the fire. */
+.stage { position: relative; width: min(56svh, 520px); }
+.puck { position: relative; width: 100%; aspect-ratio: 1; }
+.key { position: absolute; width: 5.4%; border-radius: 50% / 18%; transform: translate(-50%, -50%) rotate(var(--a));
+  background: linear-gradient(90deg, #6d737b 0%, #a9afb6 22%, #f1f3f5 52%, #c4c9cf 74%, #8a9098 100%);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.5); }
+.key-call { --a: -40deg; left: 87.6%; top: 18.2%; height: 19%; }
+.key-end { --a: 36deg; left: 90.8%; top: 79%; height: 8%; border-radius: 50% / 34%; }
+.rim { position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(closest-side, transparent 88.5%, rgba(255, 255, 255, 0.6) 91.5%, rgba(255, 255, 255, 0) 94.5%, rgba(16, 18, 20, 0.16) 97.5%, rgba(16, 18, 20, 0.42) 100%),
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(circle at 78% 84%, rgba(30, 34, 40, 0.38), rgba(30, 34, 40, 0) 52%),
+    conic-gradient(from 210deg, #d9dde1, #b9bfc6 20%, #e6e9ec 40%, #aab0b8 62%, #cfd3d8 82%, #d9dde1);
+  box-shadow: 0 40px 90px -30px rgba(255, 90, 30, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.grille { position: absolute; left: 97.5%; top: 50%; transform: translate(-50%, -50%); display: grid; gap: 7px; }
+.grille i { width: 5px; height: 5px; border-radius: 50%; background: #3b4047; box-shadow: inset 0 1px 1px #000, 0 1px 0 rgba(255, 255, 255, 0.55); }
+.glass { position: absolute; inset: 5%; border-radius: 50%; background: #000;
+  box-shadow: 0 0 0 1.5px #4b5058, 0 0 0 3.5px rgba(255, 255, 255, 0.5), 0 0 0 5px rgba(60, 66, 74, 0.35), inset 0 0 0 1px #24262a; }
+.glass::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(140deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 34%); pointer-events: none; }
+.screen { position: absolute; inset: 2.6%; border-radius: 50%; overflow: hidden; background: var(--glass); container-type: inline-size; }
+.ui { position: absolute; inset: 0; color: #f3f3f5; font-family: var(--display); }
+.ui > * { position: absolute; }
+.ui .c { left: 0; right: 0; text-align: center; }
+.ui .ring { inset: 0; width: 100%; height: 100%; }
+.ui .clock { top: calc(var(--px) * 30); font: 500 calc(var(--px) * 19) / 1 var(--mono); letter-spacing: 0.06em; color: #8d9198; }
+.sway { left: calc(var(--px) * 141); top: calc(var(--px) * 72); width: calc(var(--px) * 184); height: calc(var(--px) * 236);
+  background: url("img/nora-sway.webp") 0 0 / 2100% 100% no-repeat; animation: sway 1.05s steps(21, jump-none) infinite alternate; }
+@keyframes sway { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+.ui .who { top: calc(var(--px) * 318); font: 600 calc(var(--px) * 36) / 1 var(--display); letter-spacing: -0.02em; }
+.ui .state { top: calc(var(--px) * 367); font: 500 calc(var(--px) * 15) / 1 var(--mono); letter-spacing: 0.16em; color: #d3d6da; }
+.ui .state::before { content: ""; display: inline-block; width: calc(var(--px) * 9); height: calc(var(--px) * 9); margin-right: calc(var(--px) * 9); border-radius: 50%; background: var(--signal); }
+.ui .timer { top: calc(var(--px) * 398); font: 400 calc(var(--px) * 15) / 1 var(--mono); letter-spacing: 0.08em; color: #7d8189; }
+.ring .base { fill: none; stroke: #1e2024; stroke-width: 3; }
+.ring .you, .ring .her { fill: none; stroke-linecap: round; stroke-width: 6; }
+.ring .you { stroke: #f3f3f5; stroke-dasharray: 100 260; stroke-dashoffset: -130; animation: speak 0.9s ease-in-out infinite alternate; }
+.ring .her { stroke: var(--signal); stroke-dasharray: 50 260 50; opacity: 0.35; }
+@keyframes speak { from { opacity: 0.35; stroke-width: 4; } to { opacity: 1; stroke-width: 9; } }
+.keys { list-style: none; padding: 0; margin: 30px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px;
+  color: var(--faint); font: 500 14px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.keys b { color: var(--ink); font-weight: 600; }
+/* Tap the screen and Nora draws: DRAWING, then the picture fades in over her, as in a call. Tap again for Nora */
+.ask { position: absolute; inset: 5%; border-radius: 50%; border: 0; padding: 0; background: transparent; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
+.ask:focus-visible { outline: 3px solid var(--signal); outline-offset: 6px; }
+.ui .pic { inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s ease; }
+.drawn .ui .pic { opacity: 1; }
+.drawing .ui .state::before { animation: blink 0.5s steps(2, jump-none) infinite; }
+@keyframes blink { 50% { opacity: 0.15; } }
+.hint { display: block; margin: 26px auto 0; min-height: 44px; padding: 0 20px; border: 1px solid #3a3e45; border-radius: 999px; background: transparent;
+  color: var(--ink); font: 550 15px/1 var(--display); cursor: pointer; }
+.hint:hover { border-color: var(--signal); }
+.hint:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+.keys { margin-top: 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .ui .pic { transition: none; }
+  .drawing .ui .state::before { animation: none; }
+  .sway { animation: none; background-position: 50% 0; }
+  .ring .you { animation: none; opacity: 0.9; }
+}
 
 /* Four facts */
 .facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
@@ -159,7 +207,7 @@ footer a { color: var(--dim); }
   .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "film" "pitch"; padding-top: 32px; padding-bottom: 56px; }
   .title { padding-bottom: 28px; gap: 14px; }
   .film { justify-self: center; margin-bottom: 36px; width: 100%; display: flex; flex-direction: column; align-items: center; }
-  .frame { height: auto; width: min(70%, calc(60svh * 9 / 16), 300px); border-radius: 24px; }
+  .stage { width: min(78%, 46svh, 340px); }
   .facts .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fact:nth-child(3) { padding-left: 0; border-left: 0; }
   .fact:nth-child(n + 3) { border-top: 1px solid var(--line); }
@@ -203,13 +251,27 @@ footer a { color: var(--dim); }
       </div>
 
       <figure class="film">
-        <div class="frame">
-          <video id="film" src="loop.mp4" poster="img/poster.jpg" muted loop playsinline preload="auto" width="720" height="1280"
-            aria-label="A round puck held up by the fire, in a call with Norah, its screen saying Drawing. Then a space station over Europa, with Jupiter behind it, fills the screen. A short loop: Play with sound plays the whole call."></video>
-          <button class="sound" id="sound" type="button" data-goatcounter-click="bn-sound-on" data-goatcounter-title="Play with sound">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
-            Play with sound
-          </button>
+        <div class="stage">
+          <div class="puck" id="puck">
+            <span class="key key-call"></span><span class="key key-end"></span>
+            <div class="rim"></div>
+            <span class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <div class="glass" role="img" id="glass" aria-label="The Niblings puck, a round aluminium disc with a black glass face and two keys on its right edge. On its screen Nora sways gently above her name and the word Listening."><div class="screen"><div class="ui">
+              <svg class="ring" viewBox="0 0 466 466" aria-hidden="true"><circle class="base" cx="233" cy="233" r="224"/><circle class="you" cx="233" cy="233" r="224" pathLength="360"/><circle class="her" cx="233" cy="233" r="224" pathLength="360"/></svg>
+              <span class="c clock">09:41</span>
+              <span class="sway"></span>
+              <span class="c who">Nora</span>
+              <span class="c state">LISTENING</span>
+              <span class="c timer">0:42</span>
+              <img class="pic" src="img/bauble.svg" alt="" width="466" height="466" decoding="async">
+            </div></div></div>
+            <button class="ask" id="ask" type="button" aria-label="Ask Nora to draw a Christmas bauble" data-goatcounter-click="bn-bauble-puck"></button>
+          </div>
+          <button class="hint" id="hint" type="button" data-goatcounter-click="bn-bauble">Ask Nora for a bauble</button>
+          <ul class="keys">
+            <li><b>Large key</b> Call</li>
+            <li><b>Small key</b> Hang up</li>
+          </ul>
         </div>
       </figure>
 
@@ -315,22 +377,36 @@ footer a { color: var(--dim); }
 </footer>
 
 <script>
-// A few silent seconds loop, as a feed does: Drawing, then the station (loop.mp4, 2 MB). The button plays the whole
-// call from the top (nora.mp4, 11 MB, fetched only then), with sound and controls. With reduced motion asked for,
-// nothing moves until the button is pressed: the poster is the station.
+// Tap the puck, or the button under it, and Nora draws a bauble: DRAWING for a moment, then the picture
+// (img/bauble.svg, an illustration standing in until a video of the real one). Tap again and she's back.
 (() => {
-  const film = document.getElementById("film"), sound = document.getElementById("sound");
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) film.play().catch(() => {});
-  sound.addEventListener("click", () => {
-    film.src = "nora.mp4";
-    film.muted = false;
-    film.loop = false;
-    film.controls = true;
-    film.play().catch(() => {});
-    sound.hidden = true;
-  });
-  // Counted once someone has heard it through: the sound button turns the loop off, so it ends
-  film.addEventListener("ended", () => window.goatcounter?.count?.({ path: "bn-watched-to-end", title: "Heard the film to the end", event: true }));
+  const puck = document.getElementById("puck"), glass = document.getElementById("glass"), ask = document.getElementById("ask"),
+    hint = document.getElementById("hint"), state = puck.querySelector(".state");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const nora = glass.getAttribute("aria-label");
+  let t;
+  const toggle = () => {
+    clearTimeout(t);
+    if (puck.classList.contains("drawing") || puck.classList.contains("drawn")) {
+      puck.classList.remove("drawing", "drawn");
+      state.textContent = "LISTENING";
+      hint.textContent = "Ask Nora for a bauble";
+      ask.setAttribute("aria-label", "Ask Nora to draw a Christmas bauble");
+      glass.setAttribute("aria-label", nora);
+      return;
+    }
+    puck.classList.add("drawing");
+    state.textContent = "DRAWING";
+    hint.textContent = "Nora is drawing…";
+    t = setTimeout(() => {
+      puck.classList.add("drawn");
+      hint.textContent = "Back to Nora";
+      ask.setAttribute("aria-label", "Back to Nora");
+      glass.setAttribute("aria-label", "The puck's screen filled with the Christmas bauble Nora drew.");
+    }, still ? 0 : 1800);
+  };
+  ask.addEventListener("click", toggle);
+  hint.addEventListener("click", toggle);
 })();
 
 // How far down people read: one count per section, the first time it is on screen. After load,
